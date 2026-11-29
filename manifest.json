@@ -1,0 +1,26 @@
+{
+  "name": "قُــرْبَى — رفيقك للعبادة والطمأنينة",
+  "short_name": "قُــرْبَى",
+  "description": "تطبيق إسلامي متكامل: القرآن الكريم، الأذان، الأذكار، المسبحة الإلكترونية، تحديات المعرفة، وزاد رمضان.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#082b24",
+  "background_color": "#081f1a",
+  "icons": [
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

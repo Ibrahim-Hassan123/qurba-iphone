@@ -1,0 +1,1322 @@
+/* ==========================================================================
+   Qurba v1.2.4 — Interactive Islamic Challenges (🏆 تحديات المعرفة)
+   + Expanded Daily Moments & Prophetic Situations (🕰️ أذكار اللحظة والمواقف)
+   100% Native to Qurba Light & Dark Mode
+   ========================================================================== */
+
+/* ---- Challenges Page Layout ---- */
+#challenges .qch-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  border: 1.5px solid rgba(208, 173, 107, 0.5);
+  background: linear-gradient(135deg, #0d5c46, #083329 70%);
+  color: #fff8e8;
+  box-shadow: 0 16px 38px rgba(8, 43, 36, 0.18);
+}
+#challenges .qch-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+#challenges .qch-hero h2 {
+  margin: 0 0 4px;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: clamp(24px, 3.2vw, 34px);
+  color: #ffe4a3;
+}
+#challenges .qch-hero p {
+  margin: 0;
+  font-size: 14.5px;
+  color: rgba(255, 248, 232, 0.86);
+}
+.qch-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.qch-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(240, 207, 123, 0.45);
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff6df;
+}
+.qch-stat-pill strong {
+  color: #ffe294;
+}
+
+/* Levels Map Grid (12 Levels) */
+.qch-levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+.qch-level-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+}
+.qch-level-card:hover:not(.is-locked) {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 28px rgba(13, 92, 70, 0.14);
+}
+.qch-level-card.is-locked {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+.qch-level-card.is-completed {
+  border-color: rgba(46, 160, 67, 0.55);
+}
+.qch-level-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.qch-level-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(13, 92, 70, 0.12);
+  color: var(--green-text);
+}
+body.dark .qch-level-num {
+  background: rgba(208, 173, 107, 0.2);
+  color: #ffe3a3;
+}
+.qch-diff-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+}
+.qch-diff-tag.easy { color: #16865f; background: rgba(22, 134, 95, 0.12); }
+.qch-diff-tag.med  { color: #b57c16; background: rgba(212, 154, 42, 0.16); }
+.qch-diff-tag.hard { color: #c04632; background: rgba(192, 70, 50, 0.14); }
+.qch-diff-tag.pro  { color: #7c3aed; background: rgba(124, 58, 237, 0.14); }
+body.dark .qch-diff-tag.easy { color: #6ce2b2; }
+body.dark .qch-diff-tag.med  { color: #f5d27a; }
+body.dark .qch-diff-tag.hard { color: #ff8a75; }
+body.dark .qch-diff-tag.pro  { color: #c4b5fd; }
+
+.qch-level-title {
+  margin: 2px 0 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.qch-level-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.qch-level-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+  font-weight: 700;
+}
+.qch-stars {
+  color: #d9a430;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+/* Active Quiz Stage */
+.qch-quiz-stage {
+  display: none;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--card);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 18px 42px rgba(8, 43, 36, 0.12);
+}
+.qch-quiz-stage.active {
+  display: block;
+}
+.qch-quiz-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.qch-back-btn {
+  padding: 7px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.qch-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.qch-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0d6b52, #e0b85c);
+  transition: width 0.3s ease;
+}
+.qch-question-box {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+  text-align: center;
+}
+.qch-question-text {
+  margin: 0;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: clamp(21px, 2.6vw, 27px);
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.qch-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.qch-option-btn {
+  padding: 14px 16px;
+  border-radius: 15px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.qch-option-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: var(--soft);
+  transform: translateY(-2px);
+}
+.qch-option-btn.is-correct {
+  background: rgba(22, 163, 74, 0.18) !important;
+  border-color: #22c55e !important;
+  color: #15803d !important;
+}
+body.dark .qch-option-btn.is-correct {
+  color: #86efac !important;
+}
+.qch-option-btn.is-wrong {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-color: #ef4444 !important;
+  color: #dc2626 !important;
+}
+body.dark .qch-option-btn.is-wrong {
+  color: #fca5a5 !important;
+}
+
+/* Celebration Fireworks Modal (Per-Question Blessing + Level Up) */
+#qchCelebrationOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 26, 21, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#qchCelebrationOverlay.show {
+  display: flex;
+}
+#qchFireworksCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.qch-modal-card {
+  position: relative;
+  z-index: 2;
+  width: min(460px, 100%);
+  padding: 28px 24px 22px;
+  border-radius: 26px;
+  border: 1.5px solid var(--gold);
+  background: var(--card);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+  animation: qchPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.qch-modal-icon {
+  font-size: 46px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.qch-modal-title {
+  margin: 0 0 8px;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--green-text);
+}
+body.dark .qch-modal-title {
+  color: #ffe3a3;
+}
+.qch-modal-blessing {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--gold-text);
+}
+.qch-modal-fact {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.qch-modal-btn {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #0d5c46, #083329);
+  color: #fff6df;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@keyframes qchPopIn {
+  from { opacity: 0; transform: scale(0.88) translateY(16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ---- Expanded Daily Moments & Prophetic Situations Grid ---- */
+.qmo-situations-section {
+  margin-top: 16px;
+}
+.qmo-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.qmo-section-head h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--green-text);
+}
+.qmo-search {
+  width: min(280px, 100%);
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+.qmo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.qmo-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.qmo-pill:hover,
+.qmo-pill.active {
+  background: linear-gradient(135deg, #0d5c46, #083329);
+  color: #fff6df;
+  border-color: var(--gold);
+}
+.qmo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+.qmo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: border-color 0.18s ease, transform 0.16s ease;
+}
+.qmo-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+.qmo-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qmo-card-icon {
+  font-size: 22px;
+}
+.qmo-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--green-text);
+}
+.qmo-card-dua {
+  margin: 0;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: 19px;
+  line-height: 1.85;
+  color: var(--ink);
+  font-weight: 700;
+}
+.qmo-card-ref {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.qmo-card-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.qmo-mini-btn {
+  padding: 5px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.qmo-mini-btn:hover {
+  border-color: var(--gold);
+}
+
+@media (max-width: 680px) {
+  .qch-options {
+    grid-template-columns: 1fr;
+  }
+  .qch-quiz-stage {
+    padding: 16px;
+  }
+}
+
+/* ---- v1.2.5.10 Sleek Native Mobile + Working Level Navigation ---- */
+#challenges .is-hidden { display: none !important; }
+#challenges .qch-quiz-stage { display: none; }
+#challenges .qch-quiz-stage.active { display: block !important; }
+
+#challenges .qch-hero {
+  border-radius: 18px !important;
+  padding: 18px 18px 16px !important;
+  margin-bottom: 14px !important;
+  border: 1px solid rgba(208, 173, 107, 0.45) !important;
+  background: linear-gradient(135deg, #0d523f 0%, #083328 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(8, 43, 36, 0.16) !important;
+}
+#challenges .qch-hero-top {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+}
+#challenges .qch-hero h2 {
+  font-size: 20px !important;
+  margin: 0 0 3px !important;
+  color: #ffe5a3 !important;
+}
+#challenges .qch-hero p {
+  font-size: 13px !important;
+  margin: 0 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+#challenges .qch-stats-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+#challenges .qch-stat-pill {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  padding: 9px 6px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 229, 163, 0.34) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+#challenges .qch-stat-val {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #ffe599 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+}
+#challenges .qch-stat-lbl {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  white-space: nowrap !important;
+}
+#challenges .qch-level-card {
+  border-radius: 15px !important;
+  padding: 14px 15px !important;
+  gap: 7px !important;
+  transition: transform .16s ease, border-color .16s ease !important;
+}
+#challenges .qch-level-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+#challenges .qch-level-num {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 4px 10px !important;
+  border-radius: 9px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+#challenges .qch-diff-tag {
+  padding: 3px 9px !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+#challenges .qch-level-title {
+  margin: 2px 0 0 !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.45 !important;
+}
+#challenges .qch-level-meta {
+  font-size: 12.5px !important;
+  opacity: 0.78 !important;
+}
+#challenges .qch-level-foot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding-top: 8px !important;
+  margin-top: 2px !important;
+  border-top: 1px dashed var(--line, rgba(208,173,107,0.25)) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+/* Light Mode */
+body:not(.dark) #challenges .qch-level-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(11, 56, 47, 0.15) !important;
+  color: #132d26 !important;
+  box-shadow: 0 3px 10px rgba(11, 56, 47, 0.05) !important;
+}
+body:not(.dark) #challenges .qch-level-title { color: #0b382f !important; }
+body:not(.dark) #challenges .qch-level-num { background: rgba(11, 56, 47, 0.09) !important; color: #0b382f !important; }
+body:not(.dark) #challenges .qch-stars { color: #c48a14 !important; }
+body:not(.dark) #challenges .qch-back-btn {
+  background: #0b382f !important; color: #ffffff !important; border: 0 !important;
+  padding: 6px 12px !important; font-size: 12.5px !important; border-radius: 9px !important;
+}
+body:not(.dark) #challenges .qch-question-box {
+  background: #f5f9f6 !important; border: 1px solid rgba(11, 56, 47, 0.16) !important; color: #0b382f !important;
+}
+body:not(.dark) #challenges .qch-option-btn {
+  background: #ffffff !important; color: #132d26 !important; border: 1px solid rgba(11, 56, 47, 0.18) !important;
+}
+
+/* Dark Mode */
+body.dark #challenges .qch-level-card {
+  background: #0f2f27 !important;
+  border: 1px solid rgba(208, 173, 107, 0.24) !important;
+  color: #f6f0e2 !important;
+}
+body.dark #challenges .qch-level-title { color: #fff6e0 !important; }
+body.dark #challenges .qch-level-num { background: rgba(208, 173, 107, 0.18) !important; color: #ffe4a3 !important; }
+body.dark #challenges .qch-stars { color: #f5c95b !important; }
+body.dark #challenges .qch-back-btn {
+  background: rgba(208, 173, 107, 0.18) !important; color: #ffe5a3 !important;
+  border: 1px solid rgba(208, 173, 107, 0.42) !important;
+  padding: 6px 12px !important; font-size: 12.5px !important; border-radius: 9px !important;
+}
+
+/* Single-Column Full-Width Cards on Phones — WITHOUT blocking .is-hidden! */
+@media (max-width: 820px) {
+  .qurbaOtaOverlay { padding: 6px !important; }
+  .qurbaOtaCard { margin: 4px auto 20px !important; padding: 12px !important; border-radius: 16px !important; border-width: 1px !important; }
+  .qurbaOtaHead { padding-bottom: 9px !important; margin-bottom: 10px !important; }
+  .qurbaOtaHead h2 { font-size: 16px !important; }
+  .qurbaOtaClose { padding: 5px 12px !important; font-size: 12.5px !important; border-radius: 9px !important; }
+  #challenges .qch-hero { padding: 14px 13px !important; border-radius: 15px !important; margin-bottom: 12px !important; }
+  #challenges .qch-hero h2 { font-size: 17.5px !important; }
+  #challenges .qch-hero p { font-size: 12px !important; line-height: 1.5 !important; }
+  #challenges .qch-levels-grid:not(.is-hidden) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  #challenges .qch-level-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 13px 14px !important;
+    border-radius: 14px !important;
+  }
+}
+
+/* ==========================================================================
+   Qurba v1.2.4 — Interactive Islamic Challenges (🏆 تحديات المعرفة)
+   + Expanded Daily Moments & Prophetic Situations (🕰️ أذكار اللحظة والمواقف)
+   100% Native to Qurba Light & Dark Mode
+   ========================================================================== */
+
+/* ---- Challenges Page Layout ---- */
+.ota-challenges-host .qch-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  border: 1.5px solid rgba(208, 173, 107, 0.5);
+  background: linear-gradient(135deg, #0d5c46, #083329 70%);
+  color: #fff8e8;
+  box-shadow: 0 16px 38px rgba(8, 43, 36, 0.18);
+}
+.ota-challenges-host .qch-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.ota-challenges-host .qch-hero h2 {
+  margin: 0 0 4px;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: clamp(24px, 3.2vw, 34px);
+  color: #ffe4a3;
+}
+.ota-challenges-host .qch-hero p {
+  margin: 0;
+  font-size: 14.5px;
+  color: rgba(255, 248, 232, 0.86);
+}
+.qch-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.qch-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(240, 207, 123, 0.45);
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff6df;
+}
+.qch-stat-pill strong {
+  color: #ffe294;
+}
+
+/* Levels Map Grid (12 Levels) */
+.qch-levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+}
+.qch-level-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+}
+.qch-level-card:hover:not(.is-locked) {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 28px rgba(13, 92, 70, 0.14);
+}
+.qch-level-card.is-locked {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+.qch-level-card.is-completed {
+  border-color: rgba(46, 160, 67, 0.55);
+}
+.qch-level-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.qch-level-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(13, 92, 70, 0.12);
+  color: var(--green-text);
+}
+body.dark .qch-level-num {
+  background: rgba(208, 173, 107, 0.2);
+  color: #ffe3a3;
+}
+.qch-diff-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+}
+.qch-diff-tag.easy { color: #16865f; background: rgba(22, 134, 95, 0.12); }
+.qch-diff-tag.med  { color: #b57c16; background: rgba(212, 154, 42, 0.16); }
+.qch-diff-tag.hard { color: #c04632; background: rgba(192, 70, 50, 0.14); }
+.qch-diff-tag.pro  { color: #7c3aed; background: rgba(124, 58, 237, 0.14); }
+body.dark .qch-diff-tag.easy { color: #6ce2b2; }
+body.dark .qch-diff-tag.med  { color: #f5d27a; }
+body.dark .qch-diff-tag.hard { color: #ff8a75; }
+body.dark .qch-diff-tag.pro  { color: #c4b5fd; }
+
+.qch-level-title {
+  margin: 2px 0 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.qch-level-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.qch-level-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed var(--line);
+  font-size: 13px;
+  font-weight: 700;
+}
+.qch-stars {
+  color: #d9a430;
+  letter-spacing: 2px;
+  font-size: 15px;
+}
+
+/* Active Quiz Stage */
+.qch-quiz-stage {
+  display: none;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--card);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 18px 42px rgba(8, 43, 36, 0.12);
+}
+.qch-quiz-stage.active {
+  display: block;
+}
+.qch-quiz-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.qch-back-btn {
+  padding: 7px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.qch-progress-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.qch-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0d6b52, #e0b85c);
+  transition: width 0.3s ease;
+}
+.qch-question-box {
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+  text-align: center;
+}
+.qch-question-text {
+  margin: 0;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: clamp(21px, 2.6vw, 27px);
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.qch-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.qch-option-btn {
+  padding: 14px 16px;
+  border-radius: 15px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.qch-option-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: var(--soft);
+  transform: translateY(-2px);
+}
+.qch-option-btn.is-correct {
+  background: rgba(22, 163, 74, 0.18) !important;
+  border-color: #22c55e !important;
+  color: #15803d !important;
+}
+body.dark .qch-option-btn.is-correct {
+  color: #86efac !important;
+}
+.qch-option-btn.is-wrong {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border-color: #ef4444 !important;
+  color: #dc2626 !important;
+}
+body.dark .qch-option-btn.is-wrong {
+  color: #fca5a5 !important;
+}
+
+/* Celebration Fireworks Modal (Per-Question Blessing + Level Up) */
+#qchCelebrationOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 26, 21, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#qchCelebrationOverlay.show {
+  display: flex;
+}
+#qchFireworksCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.qch-modal-card {
+  position: relative;
+  z-index: 2;
+  width: min(460px, 100%);
+  padding: 28px 24px 22px;
+  border-radius: 26px;
+  border: 1.5px solid var(--gold);
+  background: var(--card);
+  color: var(--ink);
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+  animation: qchPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.qch-modal-icon {
+  font-size: 46px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.qch-modal-title {
+  margin: 0 0 8px;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--green-text);
+}
+body.dark .qch-modal-title {
+  color: #ffe3a3;
+}
+.qch-modal-blessing {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--gold-text);
+}
+.qch-modal-fact {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.qch-modal-btn {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 14px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #0d5c46, #083329);
+  color: #fff6df;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@keyframes qchPopIn {
+  from { opacity: 0; transform: scale(0.88) translateY(16px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ---- Expanded Daily Moments & Prophetic Situations Grid ---- */
+.qmo-situations-section {
+  margin-top: 16px;
+}
+.qmo-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.qmo-section-head h3 {
+  margin: 0;
+  font-size: 17px;
+  color: var(--green-text);
+}
+.qmo-search {
+  width: min(280px, 100%);
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+.qmo-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+.qmo-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.qmo-pill:hover,
+.qmo-pill.active {
+  background: linear-gradient(135deg, #0d5c46, #083329);
+  color: #fff6df;
+  border-color: var(--gold);
+}
+.qmo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+.qmo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  transition: border-color 0.18s ease, transform 0.16s ease;
+}
+.qmo-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+.qmo-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qmo-card-icon {
+  font-size: 22px;
+}
+.qmo-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--green-text);
+}
+.qmo-card-dua {
+  margin: 0;
+  font-family: 'Amiri', 'Cairo', serif;
+  font-size: 19px;
+  line-height: 1.85;
+  color: var(--ink);
+  font-weight: 700;
+}
+.qmo-card-ref {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.qmo-card-actions {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.qmo-mini-btn {
+  padding: 5px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.qmo-mini-btn:hover {
+  border-color: var(--gold);
+}
+
+@media (max-width: 680px) {
+  .qch-options {
+    grid-template-columns: 1fr;
+  }
+  .qch-quiz-stage {
+    padding: 16px;
+  }
+}
+
+/* ---- v1.2.5.10 Sleek Native Mobile + Working Level Navigation ---- */
+.ota-challenges-host .is-hidden { display: none !important; }
+.ota-challenges-host .qch-quiz-stage { display: none; }
+.ota-challenges-host .qch-quiz-stage.active { display: block !important; }
+
+.ota-challenges-host .qch-hero {
+  border-radius: 18px !important;
+  padding: 18px 18px 16px !important;
+  margin-bottom: 14px !important;
+  border: 1px solid rgba(208, 173, 107, 0.45) !important;
+  background: linear-gradient(135deg, #0d523f 0%, #083328 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(8, 43, 36, 0.16) !important;
+}
+.ota-challenges-host .qch-hero-top {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 12px !important;
+}
+.ota-challenges-host .qch-hero h2 {
+  font-size: 20px !important;
+  margin: 0 0 3px !important;
+  color: #ffe5a3 !important;
+}
+.ota-challenges-host .qch-hero p {
+  font-size: 13px !important;
+  margin: 0 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+.ota-challenges-host .qch-stats-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+.ota-challenges-host .qch-stat-pill {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  padding: 9px 6px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 229, 163, 0.34) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+.ota-challenges-host .qch-stat-val {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  color: #ffe599 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  direction: ltr !important;
+}
+.ota-challenges-host .qch-stat-lbl {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  white-space: nowrap !important;
+}
+.ota-challenges-host .qch-level-card {
+  border-radius: 15px !important;
+  padding: 14px 15px !important;
+  gap: 7px !important;
+  transition: transform .16s ease, border-color .16s ease !important;
+}
+.ota-challenges-host .qch-level-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+.ota-challenges-host .qch-level-num {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 4px 10px !important;
+  border-radius: 9px !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.ota-challenges-host .qch-diff-tag {
+  padding: 3px 9px !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.ota-challenges-host .qch-level-title {
+  margin: 2px 0 0 !important;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.45 !important;
+}
+.ota-challenges-host .qch-level-meta {
+  font-size: 12.5px !important;
+  opacity: 0.78 !important;
+}
+.ota-challenges-host .qch-level-foot {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding-top: 8px !important;
+  margin-top: 2px !important;
+  border-top: 1px dashed var(--line, rgba(208,173,107,0.25)) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+/* Light Mode */
+body:not(.dark) .ota-challenges-host .qch-level-card {
+  background: #ffffff !important;
+  border: 1px solid rgba(11, 56, 47, 0.15) !important;
+  color: #132d26 !important;
+  box-shadow: 0 3px 10px rgba(11, 56, 47, 0.05) !important;
+}
+body:not(.dark) .ota-challenges-host .qch-level-title { color: #0b382f !important; }
+body:not(.dark) .ota-challenges-host .qch-level-num { background: rgba(11, 56, 47, 0.09) !important; color: #0b382f !important; }
+body:not(.dark) .ota-challenges-host .qch-stars { color: #c48a14 !important; }
+body:not(.dark) .ota-challenges-host .qch-back-btn {
+  background: #0b382f !important; color: #ffffff !important; border: 0 !important;
+  padding: 6px 12px !important; font-size: 12.5px !important; border-radius: 9px !important;
+}
+body:not(.dark) .ota-challenges-host .qch-question-box {
+  background: #f5f9f6 !important; border: 1px solid rgba(11, 56, 47, 0.16) !important; color: #0b382f !important;
+}
+body:not(.dark) .ota-challenges-host .qch-option-btn {
+  background: #ffffff !important; color: #132d26 !important; border: 1px solid rgba(11, 56, 47, 0.18) !important;
+}
+
+/* Dark Mode */
+body.dark .ota-challenges-host .qch-level-card {
+  background: #0f2f27 !important;
+  border: 1px solid rgba(208, 173, 107, 0.24) !important;
+  color: #f6f0e2 !important;
+}
+body.dark .ota-challenges-host .qch-level-title { color: #fff6e0 !important; }
+body.dark .ota-challenges-host .qch-level-num { background: rgba(208, 173, 107, 0.18) !important; color: #ffe4a3 !important; }
+body.dark .ota-challenges-host .qch-stars { color: #f5c95b !important; }
+body.dark .ota-challenges-host .qch-back-btn {
+  background: rgba(208, 173, 107, 0.18) !important; color: #ffe5a3 !important;
+  border: 1px solid rgba(208, 173, 107, 0.42) !important;
+  padding: 6px 12px !important; font-size: 12.5px !important; border-radius: 9px !important;
+}
+
+/* Single-Column Full-Width Cards on Phones — WITHOUT blocking .is-hidden! */
+@media (max-width: 820px) {
+  .qurbaOtaOverlay { padding: 6px !important; }
+  .qurbaOtaCard { margin: 4px auto 20px !important; padding: 12px !important; border-radius: 16px !important; border-width: 1px !important; }
+  .qurbaOtaHead { padding-bottom: 9px !important; margin-bottom: 10px !important; }
+  .qurbaOtaHead h2 { font-size: 16px !important; }
+  .qurbaOtaClose { padding: 5px 12px !important; font-size: 12.5px !important; border-radius: 9px !important; }
+  .ota-challenges-host .qch-hero { padding: 14px 13px !important; border-radius: 15px !important; margin-bottom: 12px !important; }
+  .ota-challenges-host .qch-hero h2 { font-size: 17.5px !important; }
+  .ota-challenges-host .qch-hero p { font-size: 12px !important; line-height: 1.5 !important; }
+  .ota-challenges-host .qch-levels-grid:not(.is-hidden) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .ota-challenges-host .qch-level-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 13px 14px !important;
+    border-radius: 14px !important;
+  }
+}
+
+
+/* ==================== SPEED ENGINEER OPTIMIZATIONS (v1.2.6) ==================== */
+.surahGrid, .list, .qmo-grid, .qch-levels-grid {
+  contain: layout style;
+}
+.surahBtn, .adhkarCard, .qmo-card, .qch-level-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 92px;
+}
+@keyframes qurbaShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.qurba-skeleton {
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(16,72,58,0.12) 25%, rgba(208,173,107,0.22) 50%, rgba(16,72,58,0.12) 75%);
+  background-size: 200% 100%;
+  animation: qurbaShimmer 1.35s ease-in-out infinite;
+  min-height: 64px;
+}
+body.dark .qurba-skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(208,173,107,0.16) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% 100%;
+}

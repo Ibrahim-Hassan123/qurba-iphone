@@ -1,0 +1,745 @@
+/* ==========================================================================
+   Qurba Desktop UI/UX Polish & Responsive Proportions (v1.1.12-test)
+   Full-width Desktop layout, mirrored Light/Dark active tabs,
+   original homepage logo, and animated Islamic Reflection Box
+   ========================================================================== */
+
+:root {
+  --desktop-max-w: 1480px;
+  --desktop-reading-w: 960px;
+  --desktop-compact-w: 760px;
+  --desktop-header-h: 64px;
+}
+
+/* Always hide mobile-only chrome on Desktop */
+html[data-qurba-platform="desktop"] #androidStatusBarScrim,
+html[data-qurba-platform="desktop"] #bottomNav,
+html[data-qurba-platform="desktop"] .bottomNav,
+html[data-qurba-platform="desktop"] #qurbaMoreNavigation {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Smooth Desktop Scrollbars */
+html[data-qurba-platform="desktop"] ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+html[data-qurba-platform="desktop"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html[data-qurba-platform="desktop"] ::-webkit-scrollbar-thumb {
+  background: rgba(208, 173, 107, 0.35);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+html[data-qurba-platform="desktop"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(208, 173, 107, 0.65);
+  background-clip: padding-box;
+}
+
+/* Hide desktop-only inspiration box on narrow mobile widths */
+#qurbaDesktopInspirationBox {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  html[data-qurba-platform="desktop"],
+  html[data-qurba-platform="desktop"] body {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    font-size: 16px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[data-qurba-platform="desktop"] body {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* ---- Top Navigation Bar ---- */
+  html[data-qurba-platform="desktop"] header.top {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 900 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    height: var(--desktop-header-h) !important;
+    min-height: var(--desktop-header-h) !important;
+    max-height: var(--desktop-header-h) !important;
+    padding: 0 28px !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(208, 173, 107, 0.25);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Preserve original clean brand logo without artificial border/bg overrides */
+  html[data-qurba-platform="desktop"] header.top .brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+    cursor: pointer;
+  }
+  html[data-qurba-platform="desktop"] header.top .qurbaBrandLogo,
+  html[data-qurba-platform="desktop"] header.top .headerBrandLogo {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    object-fit: cover !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  html[data-qurba-platform="desktop"] header.top .appName {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+  }
+
+  html[data-qurba-platform="desktop"] header.top .nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    flex: 1 1 auto !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  html[data-qurba-platform="desktop"] header.top .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  html[data-qurba-platform="desktop"] header.top .nav button {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    height: 40px !important;
+    padding: 0 15px !important;
+    border-radius: 11px !important;
+    border: 1px solid transparent !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    cursor: pointer !important;
+    transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+  }
+
+  html[data-qurba-platform="desktop"] header.top .nav button::after {
+    content: '';
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    bottom: 3px;
+    height: 2.5px;
+    border-radius: 999px;
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity 0.2s ease, transform 0.22s ease;
+  }
+
+  /* ---- DARK MODE Nav Hover & Active (Warm Golden Highlight + Gold Underline) ---- */
+  html[data-qurba-platform="desktop"] body.dark header.top .nav button:hover {
+    background: rgba(208, 173, 107, 0.16) !important;
+    color: #ffe3a3 !important;
+    transform: translateY(-1px);
+  }
+  html[data-qurba-platform="desktop"] body.dark header.top .nav button.active {
+    background: linear-gradient(135deg, rgba(208, 173, 107, 0.26), rgba(208, 173, 107, 0.12)) !important;
+    border-color: rgba(208, 173, 107, 0.65) !important;
+    color: #ffe3a3 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
+  html[data-qurba-platform="desktop"] body.dark header.top .nav button.active::after,
+  html[data-qurba-platform="desktop"] body.dark header.top .nav button:hover::after {
+    background: #f0cf7b;
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  /* ---- LIGHT MODE Nav Hover & Active (Mirrored Rich Emerald Green + Green Underline) ---- */
+  html[data-qurba-platform="desktop"] body:not(.dark) header.top .nav button:hover {
+    background: rgba(13, 92, 70, 0.11) !important;
+    color: #0b4f3d !important;
+    border-color: rgba(13, 92, 70, 0.25) !important;
+    transform: translateY(-1px);
+  }
+  html[data-qurba-platform="desktop"] body:not(.dark) header.top .nav button.active {
+    background: linear-gradient(135deg, rgba(13, 92, 70, 0.18), rgba(16, 118, 88, 0.10)) !important;
+    border-color: rgba(13, 92, 70, 0.52) !important;
+    color: #094534 !important;
+    box-shadow: 0 4px 14px rgba(11, 79, 61, 0.14);
+  }
+  html[data-qurba-platform="desktop"] body:not(.dark) header.top .nav button.active::after,
+  html[data-qurba-platform="desktop"] body:not(.dark) header.top .nav button:hover::after {
+    background: #0d6b52;
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  html[data-qurba-platform="desktop"] header.top .tools {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html[data-qurba-platform="desktop"] header.top #themePaletteBtn {
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 14px !important;
+    font-size: 13.5px !important;
+    border-radius: 11px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+  }
+
+  /* ---- Main Container & Full-Width Desktop Rhythm ---- */
+  html[data-qurba-platform="desktop"] main {
+    flex: 1 0 auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  html[data-qurba-platform="desktop"] main > .page {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    max-width: var(--desktop-max-w) !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 24px 36px 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-qurba-platform="desktop"] main > .page.active {
+    min-height: calc(100vh - var(--desktop-header-h)) !important;
+  }
+
+  /* ---- FULL-BLEED Desktop Home Page ---- */
+  html[data-qurba-platform="desktop"] main > #home.page {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+
+  html[data-qurba-platform="desktop"] #home .hero {
+    width: 100% !important;
+    border-radius: 0 !important;
+    padding: 36px 4.5% 40px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  html[data-qurba-platform="desktop"] #home .heroInner {
+    max-width: 1520px !important;
+    margin: 0 auto !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.38fr) minmax(275px, 0.62fr) !important;
+    gap: 36px !important;
+    align-items: center !important;
+  }
+
+  html[data-qurba-platform="desktop"] #home .heroContentCol {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  /* Restore original majestic homepage title scale */
+  html[data-qurba-platform="desktop"] #home .heroMainTitle {
+    font-size: clamp(46px, 4.5vw, 66px) !important;
+    margin: 0 0 6px !important;
+    line-height: 1.15 !important;
+  }
+
+  html[data-qurba-platform="desktop"] #home .heroMainSubtitle {
+    font-size: 16.5px !important;
+    line-height: 1.85 !important;
+    max-width: 68ch !important;
+    margin: 0 !important;
+  }
+
+  html[data-qurba-platform="desktop"] #home .wrap {
+    max-width: var(--desktop-max-w) !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 26px 36px 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* ---- Animated Islamic Reflection Box (Fills Hero Right-Side Space) ---- */
+  #qurbaDesktopInspirationBox {
+    display: block !important;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 22px 26px 20px;
+    border: 1.5px solid rgba(216, 182, 112, 0.45);
+    background: linear-gradient(135deg, rgba(11, 56, 47, 0.72), rgba(16, 78, 63, 0.52));
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 244, 214, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #fff8e8;
+    max-width: 780px;
+  }
+
+  body:not(.dark) #qurbaDesktopInspirationBox {
+    background: linear-gradient(135deg, rgba(255, 253, 247, 0.94), rgba(242, 248, 244, 0.92));
+    border: 1.5px solid rgba(13, 92, 70, 0.28);
+    box-shadow: 0 14px 34px rgba(11, 56, 47, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    color: #0b382f;
+  }
+
+  .qdi-ambient-orb {
+    position: absolute;
+    inset-inline-end: -24px;
+    top: -28px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 198, 122, 0.26) 0%, transparent 70%);
+    pointer-events: none;
+    animation: qdiOrbFloat 6s ease-in-out infinite;
+  }
+
+  .qdi-ornament {
+    position: absolute;
+    inset-inline-end: 20px;
+    top: 14px;
+    font-size: 38px;
+    line-height: 1;
+    opacity: 0.22;
+    color: #f2d58a;
+    pointer-events: none;
+    animation: qdiMoonGlow 4.5s ease-in-out infinite;
+  }
+  body:not(.dark) .qdi-ornament {
+    color: #0d6b52;
+    opacity: 0.16;
+  }
+
+  .qdi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .qdi-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 800;
+    background: rgba(216, 182, 112, 0.2);
+    border: 1px solid rgba(216, 182, 112, 0.55);
+    color: #ffe3a3;
+  }
+  body:not(.dark) .qdi-badge {
+    background: rgba(13, 92, 70, 0.12);
+    border-color: rgba(13, 92, 70, 0.35);
+    color: #0b4f3d;
+  }
+
+  .qdi-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .qdi-ctrl-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: 1px solid rgba(216, 182, 112, 0.38);
+    background: rgba(255, 255, 255, 0.08);
+    color: inherit;
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.15s ease;
+  }
+  body:not(.dark) .qdi-ctrl-btn {
+    border-color: rgba(13, 92, 70, 0.25);
+    background: rgba(13, 92, 70, 0.06);
+  }
+  .qdi-ctrl-btn:hover {
+    background: rgba(216, 182, 112, 0.28);
+    transform: scale(1.06);
+  }
+  body:not(.dark) .qdi-ctrl-btn:hover {
+    background: rgba(13, 92, 70, 0.16);
+  }
+
+  .qdi-body {
+    position: relative;
+    z-index: 1;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: opacity 0.42s ease, transform 0.42s ease;
+  }
+  .qdi-body.is-switching {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  .qdi-text {
+    margin: 0 0 8px;
+    font-family: 'Amiri', 'Cairo', serif;
+    font-size: clamp(21px, 1.8vw, 26px);
+    font-weight: 700;
+    line-height: 1.75;
+    color: inherit;
+  }
+
+  .qdi-meta {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: rgba(255, 240, 206, 0.82);
+  }
+  body:not(.dark) .qdi-meta {
+    color: #1c5c4a;
+  }
+
+  .qdi-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .qdi-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .qdi-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 248, 232, 0.28);
+    transition: width 0.28s ease, background 0.28s ease;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+  }
+  body:not(.dark) .qdi-dot {
+    background: rgba(13, 92, 70, 0.22);
+  }
+  .qdi-dot.active {
+    width: 22px;
+    background: #f0cf7b;
+  }
+  body:not(.dark) .qdi-dot.active {
+    background: #0d6b52;
+  }
+
+  .qdi-progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  body:not(.dark) .qdi-progress-track {
+    background: rgba(13, 92, 70, 0.1);
+  }
+  .qdi-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #d0ad6b, #ffe3a3);
+    transition: width 0.1s linear;
+  }
+  body:not(.dark) .qdi-progress-fill {
+    background: linear-gradient(90deg, #0d6b52, #22a07a);
+  }
+
+  @keyframes qdiOrbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-10px, 8px) scale(1.08); }
+  }
+  @keyframes qdiMoonGlow {
+    0%, 100% { transform: rotate(-10deg) scale(1); opacity: 0.2; }
+    50% { transform: rotate(-4deg) scale(1.08); opacity: 0.36; }
+  }
+
+  /* ---- Prayer Times Screen ---- */
+  html[data-qurba-platform="desktop"] #prayer .prayerPageIntro {
+    padding: 18px 22px !important;
+    border-radius: 18px !important;
+    margin-bottom: 18px !important;
+  }
+  html[data-qurba-platform="desktop"] #prayer .prayerPageIntro h2 {
+    font-size: 22px !important;
+  }
+  html[data-qurba-platform="desktop"] #prayer .prayerPageIntro p {
+    font-size: 14.5px !important;
+  }
+  html[data-qurba-platform="desktop"] #prayer .prayerPageIcon {
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 26px !important;
+    border-radius: 14px !important;
+  }
+  html[data-qurba-platform="desktop"] #prayer .prayers {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  html[data-qurba-platform="desktop"] #prayer .prayer {
+    padding: 18px 12px !important;
+    border-radius: 16px !important;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  html[data-qurba-platform="desktop"] #prayer .prayer:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+  }
+  html[data-qurba-platform="desktop"] #prayer .prayer .icon {
+    font-size: 26px !important;
+    margin-bottom: 6px;
+  }
+  html[data-qurba-platform="desktop"] #prayer .prayer h3 {
+    font-size: 15.5px !important;
+    margin: 4px 0 !important;
+  }
+  html[data-qurba-platform="desktop"] #prayer .prayer time {
+    font-size: 20px !important;
+  }
+  html[data-qurba-platform="desktop"] #prayer .prayer small {
+    font-size: 12.5px !important;
+  }
+
+  /* ---- Adhkar Screen ---- */
+  html[data-qurba-platform="desktop"] #adhkar .adhkarList,
+  html[data-qurba-platform="desktop"] #adhkar #adhkarList {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    align-items: stretch !important;
+  }
+  html[data-qurba-platform="desktop"] #adhkar .dhikrCard,
+  html[data-qurba-platform="desktop"] #adhkar article.card,
+  html[data-qurba-platform="desktop"] #adhkar .adhkarCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 22px !important;
+    border-radius: 18px !important;
+    font-size: 17.5px !important;
+    line-height: 1.95 !important;
+  }
+  html[data-qurba-platform="desktop"] #adhkar .dhikrCountBtn {
+    min-height: 44px !important;
+    font-size: 15px !important;
+    cursor: pointer;
+  }
+
+  /* ---- Tasbih Screen ---- */
+  html[data-qurba-platform="desktop"] #tasbih .tasbihModeTabs {
+    max-width: var(--desktop-compact-w);
+    margin: 0 auto 18px !important;
+    position: static !important;
+  }
+  html[data-qurba-platform="desktop"] #tasbih .tasbihModeTab {
+    min-height: 46px !important;
+    font-size: 15px !important;
+    cursor: pointer;
+  }
+  html[data-qurba-platform="desktop"] #tasbihCounterView .tasbih {
+    max-width: var(--desktop-compact-w) !important;
+    min-height: 480px !important;
+    margin: 0 auto !important;
+    padding: 32px 28px !important;
+    border-radius: 22px !important;
+  }
+  html[data-qurba-platform="desktop"] #tasbihCounterView .count {
+    font-size: 64px !important;
+    margin: 10px 0 !important;
+  }
+  html[data-qurba-platform="desktop"] #tasbihCounterView .countBtn {
+    width: 168px !important;
+    height: 168px !important;
+    font-size: 20px !important;
+    cursor: pointer;
+  }
+  html[data-qurba-platform="desktop"] #tasbihReminderView {
+    max-width: var(--desktop-reading-w);
+    margin: 0 auto;
+  }
+
+  /* ---- Quran Mushaf Screen (Full-Width Desktop, RTL Justified Full Page) ---- */
+  html[data-qurba-platform="desktop"] #quran {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 18px 28px 0 !important;
+  }
+  html[data-qurba-platform="desktop"] #quran .mushafPageFrame,
+  html[data-qurba-platform="desktop"] #quran .mushafOuterContainer,
+  html[data-qurba-platform="desktop"] #quran #surahView {
+    max-width: none !important;
+    width: 100% !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html[data-qurba-platform="desktop"] #quran .mushafPageFrame {
+    padding: 24px 36px 26px !important;
+  }
+  html[data-qurba-platform="desktop"] #surahView .mushafVersesFlow {
+    font-size: clamp(24px, 1.9vw, 29px) !important;
+    line-height: 2.25 !important;
+    direction: rtl !important;
+    text-align: justify !important;
+    text-align-last: right !important;
+    text-justify: inter-word !important;
+  }
+
+  /* ---- Zad Ramadan Screen & Lock Modal ---- */
+  html[data-qurba-platform="desktop"] #ramadan .ramadanHero {
+    border-radius: 24px !important;
+    padding: 34px 40px !important;
+  }
+  html[data-qurba-platform="desktop"] #ramadan .ramadanHero h1 {
+    font-size: 40px !important;
+  }
+  html[data-qurba-platform="desktop"] #ramadan .ramadanHero p {
+    font-size: 16px !important;
+  }
+  html[data-qurba-platform="desktop"] #ramadan .ramadanGuideCards {
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)) !important;
+    gap: 16px !important;
+  }
+  html[data-qurba-platform="desktop"] #ramadanCountdownModal {
+    width: min(520px, calc(100% - 40px)) !important;
+    padding: 34px 36px !important;
+    border-radius: 26px !important;
+  }
+  html[data-qurba-platform="desktop"] #ramadanCountdownTitle {
+    font-size: 30px !important;
+  }
+  html[data-qurba-platform="desktop"] .ramadanCountdownGrid div {
+    min-height: 82px !important;
+    padding: 10px 6px !important;
+  }
+  html[data-qurba-platform="desktop"] .ramadanCountdownGrid strong {
+    font-size: 32px !important;
+  }
+  html[data-qurba-platform="desktop"] .ramadanCountdownGrid span {
+    font-size: 13.5px !important;
+  }
+  html[data-qurba-platform="desktop"] #closeRamadanCountdown {
+    cursor: pointer;
+    font-size: 15px !important;
+    min-height: 46px !important;
+  }
+
+  /* ---- Reviews Screen ---- */
+  html[data-qurba-platform="desktop"] #reviews {
+    max-width: 820px !important;
+  }
+  html[data-qurba-platform="desktop"] #reviews .qr-hero,
+  html[data-qurba-platform="desktop"] #reviews .qr-card {
+    padding: 26px 28px !important;
+    border-radius: 20px !important;
+  }
+  html[data-qurba-platform="desktop"] #reviews .qurbaReviewStars button {
+    width: 52px !important;
+    height: 52px !important;
+    font-size: 28px !important;
+    border-radius: 13px !important;
+  }
+  html[data-qurba-platform="desktop"] #reviews .qr-qtag {
+    padding: 8px 14px !important;
+    font-size: 13.5px !important;
+    cursor: pointer;
+  }
+
+  /* ---- Panels, Cards, Buttons & Modals ---- */
+  html[data-qurba-platform="desktop"] .panel {
+    border-radius: 18px !important;
+    padding: 20px 24px !important;
+  }
+  html[data-qurba-platform="desktop"] .panel h3 {
+    font-size: 19px !important;
+  }
+  html[data-qurba-platform="desktop"] button.soft,
+  html[data-qurba-platform="desktop"] a.soft {
+    cursor: pointer;
+    font-size: 14.5px;
+    border-radius: 12px;
+  }
+  html[data-qurba-platform="desktop"] .developerModalBox {
+    width: min(100%, 440px) !important;
+    padding: 28px 26px 22px !important;
+  }
+
+  /* ---- Desktop Footer ---- */
+  html[data-qurba-platform="desktop"] .qurbaAndroidFooter {
+    width: 100% !important;
+    max-width: var(--desktop-max-w) !important;
+    margin: auto auto 0 !important;
+    padding: 22px 28px 24px !important;
+    border-radius: 22px 22px 0 0 !important;
+  }
+  html[data-qurba-platform="desktop"] .qurbaAndroidFooter .footerBrandLogo {
+    width: 42px !important;
+    height: 42px !important;
+    border-radius: 12px !important;
+    border: none !important;
+    background: transparent !important;
+  }
+  html[data-qurba-platform="desktop"] .qurbaAndroidFooter .footerBrandTitle {
+    font-size: 22px !important;
+  }
+  html[data-qurba-platform="desktop"] .qurbaAndroidFooter .footerHint {
+    font-size: 14.5px !important;
+  }
+  html[data-qurba-platform="desktop"] .footerActionRow {
+    gap: 14px !important;
+    margin-top: 8px !important;
+  }
+  html[data-qurba-platform="desktop"] .footerDeveloperBtn {
+    min-height: 42px !important;
+    padding: 8px 22px !important;
+    font-size: 14.5px !important;
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  html[data-qurba-platform="desktop"] .footerDeveloperBtn:hover {
+    transform: translateY(-1px);
+    border-color: var(--gold);
+  }
+}
+
+@media (min-width: 860px) and (max-width: 1100px) {
+  html[data-qurba-platform="desktop"] #prayer .prayers {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  html[data-qurba-platform="desktop"] #adhkar .adhkarList,
+  html[data-qurba-platform="desktop"] #adhkar #adhkarList {
+    grid-template-columns: 1fr !important;
+  }
+}

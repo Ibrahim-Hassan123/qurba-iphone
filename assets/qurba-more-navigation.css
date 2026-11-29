@@ -1,0 +1,52 @@
+#qurbaMoreNavigation {
+  position: fixed;
+  z-index: 1601;
+  inset-inline-end: max(10px, env(safe-area-inset-left, 0px));
+  bottom: var(--more-menu-bottom);
+  display: grid;
+  gap: 2px;
+  width: min(230px, calc(100vw - 20px));
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-sizing: border-box;
+  background: var(--card);
+  box-shadow: 0 10px 30px #0004;
+}
+
+#qurbaMoreNavigation[hidden] {
+  display: none;
+}
+
+#qurbaMoreNavigation button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  font: inherit;
+  font-weight: 700;
+}
+
+#qurbaMoreNavigation button[aria-current="page"],
+#qurbaMoreNavigation button:hover {
+  background: var(--soft);
+  color: var(--gold-text);
+}
+
+#qurbaMoreNavigation button:focus-visible {
+  outline: 2px solid var(--gold-text);
+  outline-offset: -2px;
+}
+
+#qurbaMoreNavigation button span {
+  flex: 0 0 1.2em;
+  color: var(--gold-text);
+  text-align: center;
+}

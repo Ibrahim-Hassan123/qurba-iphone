@@ -1,0 +1,98 @@
+#ramadan [hidden] { display: none !important; }
+
+.ramadanHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 5vw, 56px);
+  border-color: #b29255;
+  background: radial-gradient(ellipse at 8% 0%, #356548, transparent 55%), #0b382f;
+  color: #fff8e8;
+}
+.ramadanHero::after {
+  content: '☾';
+  position: absolute;
+  z-index: -1;
+  inset: -0.25em auto auto 6%;
+  font: 400 clamp(125px, 22vw, 265px)/1 'Amiri', Georgia, serif;
+  color: #e2c88232;
+  transform: rotate(-16deg);
+  pointer-events: none;
+}
+.ramadanHero h1 { margin: 0; font-size: clamp(34px, 6vw, 60px); line-height: 1.25; color: #fff8e8; }
+.ramadanHero p { margin: 12px 0 0; max-width: 66ch; color: #f1e4c5; line-height: 1.9; }
+.ramadanGuideMenu { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px 22px; }
+.ramadanGuideJump {
+  background: var(--card); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 14px; min-height: 40px; font-weight: 700;
+}
+.ramadanGuideJump:hover { border-color: var(--gold); }
+.ramadanGuideSection { margin-block: 28px; }
+.ramadanGuideSection h2 { margin: 0; scroll-margin-top: 125px; }
+.ramadanGuideDescription { margin: 4px 0 12px; color: var(--muted); }
+.ramadanGuideCards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); gap: 12px; }
+.ramadanGuideCard { padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.ramadanGuideCard h3 { color: var(--ink); margin: 0; font-size: 1.04rem; }
+.ramadanGuideCard p { color: var(--ink); margin: 6px 0 10px; line-height: 1.85; }
+.ramadanSources { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .82rem; }
+.ramadanSources a { color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: .22em; }
+
+.ramadanActions, .ramadanGrid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); gap: 12px; margin-block: 14px;
+}
+.ramadanAction { display: flex; align-items: center; gap: 12px; text-align: start; min-height: 66px; }
+.ramadanActionIcon { font-size: 23px; }
+.ramadanTask {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  background: var(--soft); border: 1px solid var(--line); border-radius: 12px; line-height: 1.6;
+}
+.ramadanTask input { width: 20px; height: 20px; flex: none; accent-color: #16865f; }
+.ramadanProgress { height: 8px; background: var(--soft); border-radius: 999px; overflow: hidden; margin: 8px 0 12px; }
+.ramadanProgress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#16865f,#d0ad6b); }
+
+.ramadanLockedBackdrop { min-height: min(64vh, 470px); overflow: hidden; border-radius: 24px; }
+.ramadanLockedHero, .ramadanLockedCards span { display: block; border: 1px solid var(--line); border-radius: 19px; }
+.ramadanLockedHero { min-height: 150px; background: linear-gradient(130deg, #164436, #38634f); }
+.ramadanLockedCards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+.ramadanLockedCards span { min-height: 115px; background: var(--card); }
+
+#ramadanCountdownModal {
+  position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+  width: min(480px, calc(100% - 28px)); max-width: none;
+  max-height: calc(100% - 34px); overflow: auto;
+  padding: clamp(20px, 6vw, 36px); border: 1px solid #c8aa69; border-radius: 26px;
+  background: radial-gradient(ellipse at 50% -36%, #3b6f52, transparent 70%), #103a30;
+  color: #fff8e8; text-align: center; font-family: inherit;
+  box-shadow: 0 30px 88px #020e0b9c;
+}
+#ramadanCountdownModal::backdrop {
+  background: rgba(5, 25, 21, .82);
+  backdrop-filter: blur(19px);
+  -webkit-backdrop-filter: blur(19px);
+}
+.ramadanMoon {
+  display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 12px;
+  border: 1px solid #f0d48f7d; border-radius: 50%; background: #e7c16d14;
+  color: #f5dc9b; font: 37px/1 Georgia, serif;
+}
+#ramadanCountdownTitle { color: #fff8e8; margin: 0; font-size: clamp(24px, 6vw, 34px); line-height: 1.35; }
+#ramadanCountdownModal p { margin: 9px 0; color: #f1e4c5; line-height: 1.7; }
+.ramadanCountdownGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, 1.7vw, 10px); margin: 20px 0 14px; }
+.ramadanCountdownGrid div {
+  display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 66px;
+  padding: 6px 2px; background: #071e185c; border: 1px solid #e5c88c50; border-radius: 12px;
+}
+.ramadanCountdownGrid strong { color: #ffe1a1; font-size: clamp(19px, 6vw, 33px); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.ramadanCountdownGrid span { font-size: clamp(10px, 3.5vw, 13px); }
+#ramadanCountdownModal .ramadanDateNote { font-size: 12px; color: #e0d6bb; }
+#closeRamadanCountdown {
+  min-height: 43px; width: 100%; margin-top: 12px; padding: 6px 12px;
+  background: #f1d593; color: #17332c; border-radius: 12px; font-weight: 800;
+}
+#closeRamadanCountdown:focus-visible { outline: 2px solid #fff8e8; outline-offset: 3px; }
+.bottomNav { overflow-x: auto; justify-content: flex-start; scrollbar-width: thin; }
+.bottomNav button { flex: 0 0 auto; min-width: 68px; }
+@media (max-width: 520px) {
+  .bottomNav button { min-width: 60px; padding-inline: 6px; }
+  .ramadanGuideSection { margin-block: 22px; }
+}
